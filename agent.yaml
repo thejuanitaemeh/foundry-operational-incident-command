@@ -1,0 +1,34 @@
+# Unique identifier for this agent
+name: nhs-incident-command
+# Brief description of what this agent does
+description: >
+  A multi-agent workflow for NHS operational incident command. Three specialised
+  agents — Situation Assessment, Impact & Risk, and Action & Coordination — work
+  sequentially to process operational incident data and produce structured SITREP
+  reports for Trust leadership. Advisory and non-clinical only.
+metadata:
+  authors:
+    - NHS AI Foundry Demo
+  tags:
+    - Azure AI AgentServer
+    - Microsoft Agent Framework
+    - Workflows
+    - NHS
+    - Healthcare Operations
+    - Incident Command
+    - SITREP
+template:
+  name: nhs-incident-command
+  # Hosted agent type for containerised deployment
+  kind: hosted
+  protocols:
+    - protocol: responses
+  environment_variables:
+    - name: FOUNDRY_PROJECT_ENDPOINT
+      value: ${FOUNDRY_PROJECT_ENDPOINT}
+    - name: FOUNDRY_MODEL_DEPLOYMENT_NAME
+      value: "{{chat}}"
+resources:
+  - kind: model
+    id: gpt-4o
+    name: chat

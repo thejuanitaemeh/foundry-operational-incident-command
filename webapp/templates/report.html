@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block pageTitle %}Report Incident — {{ persona.title }} — NHS Operational Incident Command{% endblock %}
+
+{% block beforeContent %}
+<nav class="nhsuk-breadcrumb" aria-label="Breadcrumb">
+  <div class="nhsuk-width-container">
+    <ol class="nhsuk-breadcrumb__list">
+      <li class="nhsuk-breadcrumb__item"><a class="nhsuk-breadcrumb__link" href="/">Home</a></li>
+      <li class="nhsuk-breadcrumb__item"><a class="nhsuk-breadcrumb__link" href="/{{ persona.id }}">{{ persona.title }}</a></li>
+      <li class="nhsuk-breadcrumb__item">Report Incident</li>
+    </ol>
+    <p class="nhsuk-breadcrumb__back"><a class="nhsuk-breadcrumb__backlink" href="/{{ persona.id }}">Back to {{ persona.title }}</a></p>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+    <h1>Report an incident &mdash; {{ persona.title }}</h1>
+
+    <div class="nhsuk-inset-text" style="border-left-color: {{ persona.colour }};">
+      <span class="nhsuk-u-visually-hidden">Information: </span>
+      <p>{{ persona.report_guidance }}</p>
+    </div>
+
+    {% if error %}
+    <div class="nhsuk-error-summary" aria-labelledby="error-summary-title" role="alert" tabindex="-1">
+      <h2 class="nhsuk-error-summary__title" id="error-summary-title">
+        There is a problem
+      </h2>
+      <div class="nhsuk-error-summary__body">
+        <ul class="nhsuk-list nhsuk-error-summary__list">
+          <li><a href="#incident_text">{{ error }}</a></li>
+        </ul>
+      </div>
+    </div>
+    {% endif %}
+
+    <form action="/analyse" method="POST" id="incident-form">
+      <input type="hidden" name="persona_id" value="{{ persona.id }}">
+      <div class="nhsuk-form-group {% if error %}nhsuk-form-group--error{% endif %}">
+        <label class="nhsuk-label nhsuk-label--s" for="incident_text">
+          Situation report
+        </label>
+        <div class="nhsuk-hint" id="incident-text-hint">
+          Describe the operational situation in as much detail as possible.
+          The AI will analyse it through three agent stages and produce a tailored response.
+        </div>
+        {% if error %}
+        <span class="nhsuk-error-message" id="incident-text-error">
+          <span class="nhsuk-u-visually-hidden">Error:</span> {{ error }}
+        </span>
+        {% endif %}
+        <textarea class="nhsuk-textarea {% if error %}nhsuk-textarea--error{% endif %}"
+                  id="incident_text"
+                  name="incident_text"
+                  rows="12"
+                  aria-describedby="incident-text-hint {% if error %}incident-text-error{% endif %}"
+                  placeholder="{{ persona.report_placeholder }}">{{ request.form.get('incident_text', '') }}</textarea>
+      </div>
+
+      <button class="nhsuk-button" type="submit" id="submit-btn">
+        Analyse incident
+      </button>
+    </form>
+
+    <!-- Quick-launch scenarios -->
+    {% if scenarios %}
+    <hr class="nhsuk-section-break nhsuk-section-break--l nhsuk-section-break--visible">
+    <h2 class="nhsuk-heading-m">Or try a demo scenario</h2>
+    <p>Select a realistic (fictional) scenario to see the AI analysis without writing a report.</p>
+    <ul class="nhsuk-list">
+      {% for key, scenario in scenarios.items() %}
+      <li class="nhsuk-u-margin-bottom-3">
+        <form action="/analyse" method="POST" style="display:inline;">
+          <input type="hidden" name="scenario_key" value="{{ key }}">
+          <input type="hidden" name="persona_id" value="{{ persona.id }}">
+          <button type="submit" class="nhsuk-link--no-visited-state" style="background:none;border:none;color:#005eb8;cursor:pointer;font-size:16px;padding:0;text-decoration:underline;">
+            {{ scenario.title }}
+          </button>
+          <span class="nhsuk-tag opel-tag opel-tag--{{ scenario.opel }} nhsuk-u-margin-left-2" style="font-size:12px;">OPEL {{ scenario.opel }}</span>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+
+  <div class="nhsuk-grid-column-one-third">
+    <div class="nhsuk-card" style="border-top: 4px solid {{ persona.colour }};">
+      <div class="nhsuk-card__content">
+        <h3 class="nhsuk-card__heading">What to include</h3>
+        <ul class="nhsuk-list nhsuk-list--tick" role="list">
+          {% for item in persona.report_includes %}
+          <li>
+            <svg class="nhsuk-icon nhsuk-icon__tick" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true" width="24" height="24">
+              <path stroke-width="4" stroke-linecap="round" d="M18.4 7.8l-8.5 8.4L5.6 12" stroke="#007f3b"></path>
+            </svg>
+            {{ item }}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="nhsuk-card">
+      <div class="nhsuk-card__content">
+        <h3 class="nhsuk-card__heading">Your role context</h3>
+        <p class="nhsuk-body-s">{{ persona.description }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block pageTitle %}NHS Operational Incident Command — AI-Powered Incident Analysis{% endblock %}
+
+{% block hero %}
+<section class="app-hero">
+  <div class="nhsuk-width-container">
+    <h1 class="nhsuk-heading-xl nhsuk-u-margin-bottom-3">Operational Incident Command</h1>
+    <p class="nhsuk-body-l nhsuk-u-margin-bottom-0">
+      AI-powered multi-agent system for NHS operational incident assessment,
+      risk analysis, and action coordination.
+    </p>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+
+<!-- Advisory -->
+<div class="nhsuk-warning-callout nhsuk-u-margin-top-6">
+  <h3 class="nhsuk-warning-callout__label">
+    <span role="text">
+      <span class="nhsuk-u-visually-hidden">Important: </span>
+      Advisory System Only
+    </span>
+  </h3>
+  <p>This system provides <strong>operational advisory support only</strong>. It does not
+  make clinical decisions. All recommendations must be validated by appropriate
+  clinical and operational leaders before action.</p>
+</div>
+
+<!-- Persona selection -->
+<h2 class="nhsuk-heading-l nhsuk-u-margin-top-6">Select your role</h2>
+<p class="nhsuk-body-l">
+  Choose the role that best describes your position. The system will tailor
+  its guidance, scenarios, and reporting prompts to support your specific responsibilities.
+</p>
+
+<div class="nhsuk-grid-row nhsuk-u-margin-top-4">
+  {% for pid, p in personas.items() %}
+  <div class="nhsuk-grid-column-one-half nhsuk-u-margin-bottom-5">
+    <div class="persona-card" style="border-left-color: {{ p.colour }};">
+      <div class="persona-card__header">
+        <span class="persona-card__icon" style="background: {{ p.colour }};">{{ p.icon_letter }}</span>
+        <div>
+          <h3 class="persona-card__title">{{ p.title }}</h3>
+          <p class="persona-card__subtitle">{{ p.subtitle }}</p>
+        </div>
+      </div>
+      <p class="persona-card__tagline">&ldquo;{{ p.tagline }}&rdquo;</p>
+      <ul class="persona-card__capabilities">
+        {% for cap in p.capabilities[:3] %}
+        <li>{{ cap }}</li>
+        {% endfor %}
+      </ul>
+      <a class="nhsuk-button persona-card__cta persona-card__cta--{{ p.id }}" href="/{{ p.id }}">        Start as {{ p.title }}
+      </a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- How the AI works -->
+<hr class="nhsuk-section-break nhsuk-section-break--xl nhsuk-section-break--visible">
+
+<h2 class="nhsuk-heading-l">How the AI agent works</h2>
+<p class="nhsuk-body-l">
+  When you submit an incident report, it flows through three specialised AI agents
+  in sequence. Each agent builds on the previous analysis, delivering a complete
+  incident command pack.
+</p>
+
+<div class="nhsuk-grid-row nhsuk-u-margin-top-4">
+  <div class="nhsuk-grid-column-one-third">
+    <div class="nhsuk-card agent-card agent-card--situation">
+      <div class="nhsuk-card__content">
+        <div class="agent-card__step">1</div>
+        <h3 class="nhsuk-card__heading nhsuk-heading-s">Situation Assessment</h3>
+        <p class="nhsuk-card__description">
+          Extracts key facts, identifies OPEL level, maps bottlenecks,
+          and produces a structured situation summary.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="nhsuk-grid-column-one-third">
+    <div class="nhsuk-card agent-card agent-card--risk">
+      <div class="nhsuk-card__content">
+        <div class="agent-card__step" style="background: #ffb81c; color: #212b32;">2</div>
+        <h3 class="nhsuk-card__heading nhsuk-heading-s">Impact &amp; Risk Analysis</h3>
+        <p class="nhsuk-card__description">
+          Assesses patient flow impact, safety risks, staffing pressure,
+          and produces a risk register with trajectory forecast.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="nhsuk-grid-column-one-third">
+    <div class="nhsuk-card agent-card agent-card--action">
+      <div class="nhsuk-card__content">
+        <div class="agent-card__step" style="background: #007f3b;">3</div>
+        <h3 class="nhsuk-card__heading nhsuk-heading-s">Action &amp; Coordination</h3>
+        <p class="nhsuk-card__description">
+          Generates prioritised action plan, communications framework,
+          command structure, and a full SBAR-format SITREP.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OPEL Framework -->
+<hr class="nhsuk-section-break nhsuk-section-break--xl nhsuk-section-break--visible">
+
+<h2 class="nhsuk-heading-l">OPEL Framework</h2>
+<p>The system uses the NHS <strong>Operational Pressures Escalation Levels (OPEL)</strong>
+framework to categorise incident severity.</p>
+
+<div class="nhsuk-grid-row nhsuk-u-margin-top-4">
+  <div class="nhsuk-grid-column-one-quarter">
+    <div class="opel-card opel-card--1">
+      <div class="opel-card__level">OPEL 1</div>
+      <div class="opel-card__label">Normal</div>
+      <p class="opel-card__desc">Manageable pressure. Business as usual.</p>
+    </div>
+  </div>
+  <div class="nhsuk-grid-column-one-quarter">
+    <div class="opel-card opel-card--2">
+      <div class="opel-card__level">OPEL 2</div>
+      <div class="opel-card__label">Moderate</div>
+      <p class="opel-card__desc">Increased pressure. Focused actions needed.</p>
+    </div>
+  </div>
+  <div class="nhsuk-grid-column-one-quarter">
+    <div class="opel-card opel-card--3">
+      <div class="opel-card__level">OPEL 3</div>
+      <div class="opel-card__label">Severe</div>
+      <p class="opel-card__desc">Major pressure. Senior management involvement.</p>
+    </div>
+  </div>
+  <div class="nhsuk-grid-column-one-quarter">
+    <div class="opel-card opel-card--4">
+      <div class="opel-card__level">OPEL 4</div>
+      <div class="opel-card__label">Critical</div>
+      <p class="opel-card__desc">Extreme pressure. Gold Command activation.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

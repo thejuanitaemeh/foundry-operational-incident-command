@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+{% block pageTitle %}Analysing Incident — {{ persona.title }} — NHS Operational Incident Command{% endblock %}
+
+{% block beforeContent %}
+<nav class="nhsuk-breadcrumb" aria-label="Breadcrumb">
+  <div class="nhsuk-width-container">
+    <ol class="nhsuk-breadcrumb__list">
+      <li class="nhsuk-breadcrumb__item"><a class="nhsuk-breadcrumb__link" href="/">Home</a></li>
+      <li class="nhsuk-breadcrumb__item"><a class="nhsuk-breadcrumb__link" href="/{{ persona.id }}">{{ persona.title }}</a></li>
+      <li class="nhsuk-breadcrumb__item">Analysis</li>
+    </ol>
+    <p class="nhsuk-breadcrumb__back"><a class="nhsuk-breadcrumb__backlink" href="/{{ persona.id }}">Back to {{ persona.title }}</a></p>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+    <h1>Analysing: {{ title }}</h1>
+    <p class="nhsuk-body-l">
+      Your incident report is being processed by the AI multi-agent workflow.
+      This typically takes 30–60 seconds.
+    </p>
+  </div>
+</div>
+
+<!-- Agent workflow progress -->
+<div class="nhsuk-grid-row nhsuk-u-margin-top-4">
+  <div class="nhsuk-grid-column-full">
+    <div class="workflow-progress">
+      <div class="workflow-step" id="step-1">
+        <div class="workflow-step__indicator">
+          <div class="workflow-step__spinner" id="spinner-1"></div>
+          <div class="workflow-step__check" id="check-1" style="display:none;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="none">
+              <path stroke-width="3" stroke-linecap="round" d="M18.4 7.8l-8.5 8.4L5.6 12" stroke="#007f3b"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="workflow-step__content">
+          <h3 class="workflow-step__title">Agent 1: Situation Assessment</h3>
+          <p class="workflow-step__desc">Extracting facts, OPEL level, bottlenecks...</p>
+        </div>
+      </div>
+
+      <div class="workflow-connector"></div>
+
+      <div class="workflow-step workflow-step--pending" id="step-2">
+        <div class="workflow-step__indicator">
+          <div class="workflow-step__spinner" id="spinner-2" style="display:none;"></div>
+          <div class="workflow-step__check" id="check-2" style="display:none;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="none">
+              <path stroke-width="3" stroke-linecap="round" d="M18.4 7.8l-8.5 8.4L5.6 12" stroke="#007f3b"></path>
+            </svg>
+          </div>
+          <div class="workflow-step__pending-dot" id="dot-2"></div>
+        </div>
+        <div class="workflow-step__content">
+          <h3 class="workflow-step__title">Agent 2: Impact &amp; Risk Analysis</h3>
+          <p class="workflow-step__desc">Assessing impacts, risk register, trajectory...</p>
+        </div>
+      </div>
+
+      <div class="workflow-connector"></div>
+
+      <div class="workflow-step workflow-step--pending" id="step-3">
+        <div class="workflow-step__indicator">
+          <div class="workflow-step__spinner" id="spinner-3" style="display:none;"></div>
+          <div class="workflow-step__check" id="check-3" style="display:none;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="none">
+              <path stroke-width="3" stroke-linecap="round" d="M18.4 7.8l-8.5 8.4L5.6 12" stroke="#007f3b"></path>
+            </svg>
+          </div>
+          <div class="workflow-step__pending-dot" id="dot-3"></div>
+        </div>
+        <div class="workflow-step__content">
+          <h3 class="workflow-step__title">Agent 3: Action &amp; Coordination</h3>
+          <p class="workflow-step__desc">Generating action plan, SITREP...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Error display -->
+<div class="nhsuk-error-summary nhsuk-u-margin-top-4" id="analysis-error" style="display:none;" aria-labelledby="error-title" role="alert">
+  <h2 class="nhsuk-error-summary__title" id="error-title">Analysis failed</h2>
+  <div class="nhsuk-error-summary__body">
+    <p id="error-message"></p>
+    <a href="/report" class="nhsuk-link">Try again</a>
+  </div>
+</div>
+
+<!-- Results container (populated by JS) -->
+<div id="results-container" style="display:none;" class="nhsuk-u-margin-top-6">
+  <hr class="nhsuk-section-break nhsuk-section-break--xl nhsuk-section-break--visible">
+
+  <!-- Stage 1 -->
+  <div class="result-stage" id="result-stage-1">
+    <h2 class="result-stage__heading">
+      <span class="result-stage__number">1</span>
+      Situation Assessment
+    </h2>
+    <div class="nhsuk-card">
+      <div class="nhsuk-card__content result-stage__content" id="result-content-1"></div>
+    </div>
+  </div>
+
+  <!-- Stage 2 -->
+  <div class="result-stage" id="result-stage-2">
+    <h2 class="result-stage__heading">
+      <span class="result-stage__number result-stage__number--amber">2</span>
+      Impact &amp; Risk Analysis
+    </h2>
+    <div class="nhsuk-card">
+      <div class="nhsuk-card__content result-stage__content" id="result-content-2"></div>
+    </div>
+  </div>
+
+  <!-- Stage 3 -->
+  <div class="result-stage" id="result-stage-3">
+    <h2 class="result-stage__heading">
+      <span class="result-stage__number result-stage__number--green">3</span>
+      Action &amp; Coordination
+    </h2>
+    <div class="nhsuk-card">
+      <div class="nhsuk-card__content result-stage__content" id="result-content-3"></div>
+    </div>
+  </div>
+
+  <div class="nhsuk-action-link nhsuk-u-margin-top-4">
+    <a class="nhsuk-action-link__link" href="/{{ persona.id }}/report">
+      <svg class="nhsuk-icon nhsuk-icon__arrow-right-circle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" width="36" height="36">
+        <path d="M0 0h24v24H0z" fill="none"></path>
+        <path d="M12 2a10 10 0 0 0-9.95 9h11.64L9.74 7.05a1 1 0 0 1 1.41-1.41l5.66 5.65a1 1 0 0 1 0 1.42l-5.66 5.65a1 1 0 0 1-1.41 0 1 1 0 0 1 0-1.41L13.69 13H2.05A10 10 0 1 0 12 2z"></path>
+      </svg>
+      <span class="nhsuk-action-link__text">Analyse another incident</span>
+    </a>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Immediately start the analysis
+  (function() {
+    var incidentText = {{ incident_text | tojson }};
+
+    // Simulate workflow step progression
+    var currentStep = 1;
+    var stepTimer;
+
+    function advanceStep() {
+      if (currentStep > 3) return;
+
+      // Mark current step as complete
+      var spinner = document.getElementById('spinner-' + currentStep);
+      var check = document.getElementById('check-' + currentStep);
+      if (spinner) spinner.style.display = 'none';
+      if (check) check.style.display = 'block';
+
+      var stepEl = document.getElementById('step-' + currentStep);
+      if (stepEl) stepEl.classList.add('workflow-step--complete');
+
+      currentStep++;
+
+      if (currentStep <= 3) {
+        // Activate next step
+        var nextStep = document.getElementById('step-' + currentStep);
+        if (nextStep) nextStep.classList.remove('workflow-step--pending');
+
+        var nextSpinner = document.getElementById('spinner-' + currentStep);
+        var nextDot = document.getElementById('dot-' + currentStep);
+        if (nextSpinner) nextSpinner.style.display = 'block';
+        if (nextDot) nextDot.style.display = 'none';
+      }
+    }
+
+    // Progress through steps on a timer (visual feedback while waiting)
+    stepTimer = setInterval(function() {
+      if (currentStep <= 2) {
+        advanceStep();
+      }
+    }, 8000);
+
+    // Call the API
+    fetch('/api/analyse', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ incident_text: incidentText })
+    })
+    .then(function(resp) { return resp.json(); })
+    .then(function(data) {
+      clearInterval(stepTimer);
+
+      if (data.error) {
+        document.getElementById('error-message').textContent = data.error;
+        document.getElementById('analysis-error').style.display = 'block';
+        return;
+      }
+
+      // Store persona ID alongside results
+      data.persona_id = {{ persona.id | tojson }};
+
+      // Complete all steps
+      for (var i = 1; i <= 3; i++) {
+        var s = document.getElementById('spinner-' + i);
+        var c = document.getElementById('check-' + i);
+        var d = document.getElementById('dot-' + i);
+        var el = document.getElementById('step-' + i);
+        if (s) s.style.display = 'none';
+        if (c) c.style.display = 'block';
+        if (d) d.style.display = 'none';
+        if (el) {
+          el.classList.add('workflow-step--complete');
+          el.classList.remove('workflow-step--pending');
+        }
+      }
+
+      // Cache results in sessionStorage for the results page
+      sessionStorage.setItem('lastAnalysisResults', JSON.stringify(data));
+
+      // Populate results
+      var stages = data.stages || [];
+      for (var j = 0; j < stages.length && j < 3; j++) {
+        var container = document.getElementById('result-content-' + (j + 1));
+        if (container && stages[j].content_html) {
+          container.innerHTML = stages[j].content_html;
+        }
+      }
+
+      // Show results
+      document.getElementById('results-container').style.display = 'block';
+
+      // Scroll to results
+      document.getElementById('results-container').scrollIntoView({ behavior: 'smooth' });
+    })
+    .catch(function(err) {
+      clearInterval(stepTimer);
+      document.getElementById('error-message').textContent = 'Network error: ' + err.message;
+      document.getElementById('analysis-error').style.display = 'block';
+    });
+  })();
+</script>
+{% endblock %}

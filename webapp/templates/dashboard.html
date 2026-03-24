@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block pageTitle %}{{ persona.title }} — NHS Operational Incident Command{% endblock %}
+
+{% block beforeContent %}
+<nav class="nhsuk-breadcrumb" aria-label="Breadcrumb">
+  <div class="nhsuk-width-container">
+    <ol class="nhsuk-breadcrumb__list">
+      <li class="nhsuk-breadcrumb__item"><a class="nhsuk-breadcrumb__link" href="/">Home</a></li>
+      <li class="nhsuk-breadcrumb__item">{{ persona.title }}</li>
+    </ol>
+    <p class="nhsuk-breadcrumb__back"><a class="nhsuk-breadcrumb__backlink" href="/">Back to Home</a></p>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<!-- Persona hero banner -->
+<section class="persona-hero" style="border-left-color: {{ persona.colour }};">
+  <div class="persona-hero__header">
+    <span class="persona-hero__icon" style="background: {{ persona.colour }};">{{ persona.icon_letter }}</span>
+    <div>
+      <h1 class="nhsuk-heading-xl nhsuk-u-margin-bottom-2">{{ persona.title }}</h1>
+      <p class="nhsuk-body-l nhsuk-u-secondary-text-color nhsuk-u-margin-bottom-0">{{ persona.subtitle }}</p>
+    </div>
+  </div>
+  <p class="nhsuk-body-l nhsuk-u-margin-top-4">{{ persona.description }}</p>
+</section>
+
+<!-- Primary action -->
+<div class="nhsuk-grid-row nhsuk-u-margin-top-6">
+  <div class="nhsuk-grid-column-two-thirds">
+    <div class="nhsuk-card nhsuk-card--clickable" style="border-top: 4px solid {{ persona.colour }};">
+      <div class="nhsuk-card__content">
+        <h2 class="nhsuk-card__heading nhsuk-heading-m">
+          <a class="nhsuk-card__link" href="/{{ persona.id }}/report">Report an operational incident</a>
+        </h2>
+        <p class="nhsuk-card__description">
+          Submit a situation report and receive an AI-generated incident command pack
+          tailored to your role &mdash; including situation assessment, risk analysis,
+          and a prioritised action plan.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="nhsuk-grid-column-one-third">
+    <div class="nhsuk-card">
+      <div class="nhsuk-card__content">
+        <h3 class="nhsuk-card__heading nhsuk-heading-s">What you will receive</h3>
+        <ul class="nhsuk-list nhsuk-list--bullet">
+          {% for cap in persona.capabilities %}
+          <li>{{ cap }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Relevant scenarios -->
+<hr class="nhsuk-section-break nhsuk-section-break--l nhsuk-section-break--visible">
+
+<h2 class="nhsuk-heading-l">Scenarios relevant to your role</h2>
+<p>These realistic (fictional) scenarios demonstrate how the AI agent supports
+<strong>{{ persona.title }}s</strong> during common NHS operational incidents.
+Select one to see the analysis in action.</p>
+
+<div class="nhsuk-grid-row nhsuk-u-margin-top-4">
+  {% for key, scenario in scenarios.items() %}
+  <div class="nhsuk-grid-column-one-half nhsuk-u-margin-bottom-4">
+    <div class="nhsuk-card scenario-card">
+      <div class="nhsuk-card__content">
+        <div class="scenario-card__header">
+          <span class="nhsuk-tag scenario-tag scenario-tag--category">{{ scenario.category }}</span>
+          <span class="nhsuk-tag opel-tag opel-tag--{{ scenario.opel }}">OPEL {{ scenario.opel }}</span>
+        </div>
+        <h3 class="nhsuk-card__heading nhsuk-u-margin-top-2">{{ scenario.title }}</h3>
+        <p class="nhsuk-card__description scenario-card__subtitle">{{ scenario.subtitle }}</p>
+        <details class="nhsuk-details nhsuk-u-margin-bottom-3">
+          <summary class="nhsuk-details__summary">
+            <span class="nhsuk-details__summary-text">View scenario text</span>
+          </summary>
+          <div class="nhsuk-details__text">
+            <pre class="scenario-preview">{{ scenario.text }}</pre>
+          </div>
+        </details>
+        <form action="/analyse" method="POST">
+          <input type="hidden" name="scenario_key" value="{{ key }}">
+          <input type="hidden" name="persona_id" value="{{ persona.id }}">
+          <button class="nhsuk-button nhsuk-button--secondary" type="submit">
+            Analyse this scenario
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- How it works summary -->
+<hr class="nhsuk-section-break nhsuk-section-break--l nhsuk-section-break--visible">
+
+<h2 class="nhsuk-heading-l">How the AI agent works</h2>
+<p>Your incident report flows through three specialised AI agents in sequence:</p>
+
+<div class="nhsuk-grid-row nhsuk-u-margin-top-4">
+  <div class="nhsuk-grid-column-one-third">
+    <div class="nhsuk-card agent-card agent-card--situation">
+      <div class="nhsuk-card__content">
+        <div class="agent-card__step">1</div>
+        <h3 class="nhsuk-card__heading nhsuk-heading-s">Situation Assessment</h3>
+        <p class="nhsuk-card__description">Extracts facts, OPEL level, bottlenecks.</p>
+      </div>
+    </div>
+  </div>
+  <div class="nhsuk-grid-column-one-third">
+    <div class="nhsuk-card agent-card agent-card--risk">
+      <div class="nhsuk-card__content">
+        <div class="agent-card__step" style="background: #ffb81c; color: #212b32;">2</div>
+        <h3 class="nhsuk-card__heading nhsuk-heading-s">Impact &amp; Risk Analysis</h3>
+        <p class="nhsuk-card__description">Risk register, trajectory, escalation triggers.</p>
+      </div>
+    </div>
+  </div>
+  <div class="nhsuk-grid-column-one-third">
+    <div class="nhsuk-card agent-card agent-card--action">
+      <div class="nhsuk-card__content">
+        <div class="agent-card__step" style="background: #007f3b;">3</div>
+        <h3 class="nhsuk-card__heading nhsuk-heading-s">Action &amp; Coordination</h3>
+        <p class="nhsuk-card__description">Action plan, SITREP, communications.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Switch persona -->
+<div class="nhsuk-inset-text nhsuk-u-margin-top-6">
+  <span class="nhsuk-u-visually-hidden">Information: </span>
+  <p>Not the right role? <a href="/">Switch to a different persona</a> on the home page.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,485 @@
+/* ============================================================
+   NHS Operational Incident Command — Custom Styles
+   Extends the NHS.UK frontend v10.4.1 design system
+   ============================================================ */
+
+/* --- NHS colour variables --- */
+:root {
+  --nhs-blue: #005eb8;
+  --nhs-dark-blue: #003087;
+  --nhs-bright-blue: #0072ce;
+  --nhs-white: #ffffff;
+  --nhs-black: #212b32;
+  --nhs-green: #007f3b;
+  --nhs-red: #d5281b;
+  --nhs-warm-yellow: #ffeb3b;
+  --nhs-dark-grey: #4c6272;
+  --nhs-mid-grey: #aeb7bd;
+  --nhs-pale-grey: #f0f4f5;
+
+  --opel-1: #007f3b;
+  --opel-2: #ffb81c;
+  --opel-3: #d5281b;
+  --opel-4: #7b2d26;
+
+  --persona-commander: #005eb8;
+  --persona-clinical: #d5281b;
+  --persona-site-manager: #007f3b;
+  --persona-executive: #330072;
+}
+
+
+/* --- App hero (landing page) --- */
+.app-hero {
+  background: var(--nhs-blue);
+  color: var(--nhs-white);
+  padding: 48px 0 40px;
+}
+
+.app-hero h1 {
+  color: var(--nhs-white);
+  font-size: 2.25rem;
+  margin-bottom: 16px;
+}
+
+.app-hero p {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1.125rem;
+  max-width: 640px;
+  margin-bottom: 0;
+}
+
+
+/* --- Persona cards (landing page) --- */
+.persona-card {
+  background: var(--nhs-white);
+  border: 1px solid #d8dde0;
+  border-left: 6px solid var(--nhs-blue);
+  padding: 24px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.persona-card:hover {
+  box-shadow: 0 4px 12px rgba(33, 43, 50, 0.12);
+}
+
+.persona-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.persona-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  color: var(--nhs-white);
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+
+.persona-card__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 2px;
+  color: var(--nhs-black);
+}
+
+.persona-card__subtitle {
+  font-size: 0.875rem;
+  color: var(--nhs-dark-grey);
+  margin: 0;
+}
+
+.persona-card__tagline {
+  font-style: italic;
+  color: var(--nhs-dark-grey);
+  font-size: 0.9375rem;
+  margin: 8px 0 12px;
+  line-height: 1.4;
+}
+
+.persona-card__capabilities {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 0 0 16px;
+  flex-grow: 1;
+}
+
+.persona-card__capabilities li {
+  font-size: 0.875rem;
+  color: var(--nhs-dark-grey);
+  margin-bottom: 4px;
+}
+
+.persona-card__cta {
+  margin-top: auto;
+  margin-bottom: 0;
+  display: inline-block;
+  text-align: center;
+}
+
+.persona-card__cta--commander {
+  background-color: var(--persona-commander);
+}
+.persona-card__cta--clinical {
+  background-color: var(--persona-clinical);
+}
+.persona-card__cta--site-manager {
+  background-color: var(--persona-site-manager);
+}
+.persona-card__cta--executive {
+  background-color: var(--persona-executive);
+}
+
+
+/* --- Persona hero (dashboard page) --- */
+.persona-hero {
+  border-left: 6px solid var(--nhs-blue);
+  padding: 24px 24px 24px 28px;
+  background: var(--nhs-pale-grey);
+  margin-bottom: 32px;
+}
+
+.persona-hero__header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.persona-hero__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  color: var(--nhs-white);
+  font-weight: 700;
+  font-size: 1.125rem;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+
+
+/* --- Agent workflow cards --- */
+.agent-card {
+  border-left: 4px solid var(--nhs-blue);
+}
+
+.agent-card--situation { border-left-color: var(--nhs-blue); }
+.agent-card--risk      { border-left-color: var(--opel-2); }
+.agent-card--action    { border-left-color: var(--nhs-green); }
+
+.agent-card__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--nhs-blue);
+  color: var(--nhs-white);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  margin-bottom: 12px;
+}
+
+
+/* --- OPEL cards --- */
+.opel-card {
+  padding: 20px;
+  color: var(--nhs-white);
+  font-size: 0.875rem;
+}
+
+.opel-card h4 {
+  color: var(--nhs-white);
+  font-size: 1rem;
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.opel-card--1 { background: var(--opel-1); }
+.opel-card--2 { background: var(--opel-2); color: var(--nhs-black); }
+.opel-card--2 h4 { color: var(--nhs-black); }
+.opel-card--3 { background: var(--opel-3); }
+.opel-card--4 { background: var(--opel-4); }
+
+.opel-card__level { font-weight: 700; font-size: 1.125rem; }
+.opel-card__label { font-weight: 600; margin-bottom: 4px; }
+.opel-card__desc  { font-size: 0.8125rem; margin: 0; opacity: 0.92; }
+
+
+/* --- OPEL tags --- */
+.opel-tag { font-size: 0.75rem; font-weight: 700; }
+.opel-tag--1 { background: var(--opel-1); color: #fff; }
+.opel-tag--2 { background: var(--opel-2); color: var(--nhs-black); }
+.opel-tag--3 { background: var(--opel-3); color: #fff; }
+.opel-tag--4 { background: var(--opel-4); color: #fff; }
+
+
+/* --- Scenario cards --- */
+.scenario-card {
+  border: 1px solid #d8dde0;
+  background: var(--nhs-white);
+  position: relative;
+}
+
+.scenario-card__header {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.scenario-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 2px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.scenario-tag--category {
+  background: var(--nhs-pale-grey);
+  color: var(--nhs-dark-grey);
+}
+
+.scenario-card__subtitle {
+  color: var(--nhs-dark-grey);
+  font-size: 0.875rem;
+}
+
+.scenario-preview {
+  background: var(--nhs-pale-grey);
+  padding: 16px;
+  border-left: 3px solid var(--nhs-mid-grey);
+  font-size: 0.8125rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+
+/* --- Workflow progress (loading page) --- */
+.workflow-progress {
+  max-width: 600px;
+}
+
+.workflow-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.workflow-step--pending {
+  opacity: 0.4;
+}
+
+.workflow-step--complete {
+  opacity: 1;
+}
+
+.workflow-step__indicator {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.workflow-step__spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--nhs-pale-grey);
+  border-top-color: var(--nhs-blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.workflow-step__pending-dot {
+  width: 12px;
+  height: 12px;
+  background: var(--nhs-mid-grey);
+  border-radius: 50%;
+}
+
+.workflow-step__title {
+  font-size: 1rem;
+  margin: 0 0 4px;
+}
+
+.workflow-step__desc {
+  font-size: 0.875rem;
+  color: var(--nhs-dark-grey);
+  margin: 0;
+}
+
+.workflow-connector {
+  width: 2px;
+  height: 24px;
+  background: #d8dde0;
+  margin-left: 19px;
+}
+
+
+/* --- Results stages --- */
+.result-stage {
+  margin-bottom: 32px;
+}
+
+.result-stage__heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+}
+
+.result-stage__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--nhs-blue);
+  color: var(--nhs-white);
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.result-stage__number--amber { background: var(--opel-2); color: var(--nhs-black); }
+.result-stage__number--green { background: var(--nhs-green); }
+
+.result-stage__content {
+  line-height: 1.6;
+}
+
+.result-stage__content h1,
+.result-stage__content h2,
+.result-stage__content h3 {
+  font-size: 1.1rem;
+  margin-top: 24px;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.result-stage__content h1:first-child,
+.result-stage__content h2:first-child,
+.result-stage__content h3:first-child {
+  margin-top: 0;
+}
+
+.result-stage__content ul,
+.result-stage__content ol {
+  padding-left: 20px;
+}
+
+.result-stage__content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 0.875rem;
+}
+
+.result-stage__content th,
+.result-stage__content td {
+  border: 1px solid #d8dde0;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.result-stage__content th {
+  background: var(--nhs-pale-grey);
+  font-weight: 700;
+}
+
+.result-stage__content strong {
+  color: var(--nhs-black);
+}
+
+
+/* --- Responsive --- */
+@media (max-width: 640px) {
+  .app-hero { padding: 32px 0 24px; }
+  .app-hero h1 { font-size: 1.75rem; }
+  .persona-card__header { flex-direction: column; gap: 8px; }
+  .persona-hero__header { flex-direction: column; gap: 12px; }
+}
+
+
+/* --- Sidebar guidance box --- */
+.guidance-box {
+  background: var(--nhs-pale-grey);
+  padding: 24px;
+  border-left: 4px solid var(--nhs-blue);
+}
+
+.guidance-box h3 {
+  font-size: 1rem;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.guidance-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.guidance-box li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+  color: var(--nhs-dark-grey);
+}
+
+.guidance-box li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 18px;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23007f3b'%3E%3Cpath d='M9 16.2l-4.2-4.2L3.4 13.4 9 19 20.6 7.4 19.2 6z'/%3E%3C/svg%3E") no-repeat center;
+  background-size: 18px;
+}
+
+
+/* --- Utility --- */
+.nhsuk-u-margin-left-3 {
+  margin-left: 16px !important;
+}
+
+@media (max-width: 640px) {
+  .agent-cards,
+  .opel-cards,
+  .scenario-cards,
+  .get-started-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 1.5rem;
+  }
+}

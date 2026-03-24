@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block pageTitle %}NHS Operational Incident Command{% endblock %}</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/nhsuk-frontend@10.4.1/dist/nhsuk/nhsuk-frontend.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' nhsuk-frontend-supported' : '');</script>
+
+  <a class="nhsuk-skip-link" href="#maincontent">Skip to main content</a>
+
+  <header class="nhsuk-header" data-module="nhsuk-header" role="banner">
+    <div class="nhsuk-header__container nhsuk-width-container">
+      <div class="nhsuk-header__service">
+        <a class="nhsuk-header__service-logo" href="/" aria-label="NHS Operational Incident Command homepage">
+          <svg class="nhsuk-header__logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" height="40" width="100" focusable="false" role="img" aria-label="NHS">
+            <title>NHS</title>
+            <path fill="currentcolor" d="M200 0v80H0V0h200Zm-27.5 5.5c-14.5 0-29 5-29 22 0 10.2 7.7 13.5 14.7 16.3l.7.3c5.4 2 10.1 3.9 10.1 8.4 0 6.5-8.5 7.5-14 7.5s-12.5-1.5-16-3.5L135 70c5.5 2 13.5 3.5 20 3.5 15.5 0 32-4.5 32-22.5 0-19.5-25.5-16.5-25.5-25.5 0-5.5 5.5-6.5 12.5-6.5a35 35 0 0 1 14.5 3l4-13.5c-4.5-2-12-3-20-3Zm-131 2h-22l-14 65H22l9-45h.5l13.5 45h21.5l14-65H64l-9 45h-.5l-13-45Zm63 0h-18l-13 65h17l6-28H117l-5.5 28H129l13.5-65H125L119.5 32h-20l5-24.5Z"/>
+          </svg>
+          <span class="nhsuk-header__service-name">Operational Incident Command</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="nhsuk-header__navigation" aria-label="Menu">
+      <div class="nhsuk-header__navigation-container nhsuk-width-container">
+        <ul class="nhsuk-header__navigation-list">
+          <li class="nhsuk-header__navigation-item{% if request.path == '/' %} nhsuk-header__navigation-item--current{% endif %}">
+            <a class="nhsuk-header__navigation-link" href="/"{% if request.path == '/' %} aria-current="page"{% endif %}>
+              Home
+            </a>
+          </li>
+          {% if persona is defined and persona %}
+          <li class="nhsuk-header__navigation-item{% if request.path == '/' + persona.id %} nhsuk-header__navigation-item--current{% endif %}">
+            <a class="nhsuk-header__navigation-link" href="/{{ persona.id }}">
+              {{ persona.title }}
+            </a>
+          </li>
+          <li class="nhsuk-header__navigation-item{% if request.path == '/' + persona.id + '/report' %} nhsuk-header__navigation-item--current{% endif %}">
+            <a class="nhsuk-header__navigation-link" href="/{{ persona.id }}/report">
+              Report Incident
+            </a>
+          </li>
+          {% endif %}
+          <li class="nhsuk-header__navigation-item{% if request.path == '/scenarios' %} nhsuk-header__navigation-item--current{% endif %}">
+            <a class="nhsuk-header__navigation-link" href="/scenarios">
+              Demo Scenarios
+            </a>
+          </li>
+          <li class="nhsuk-header__menu" hidden>
+            <button class="nhsuk-header__menu-toggle nhsuk-header__navigation-link" id="toggle-menu" aria-expanded="false">
+              <span class="nhsuk-u-visually-hidden">Browse </span>More
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  {% block hero %}{% endblock %}
+
+  <div class="nhsuk-width-container">
+    <main class="nhsuk-main-wrapper" id="maincontent" role="main">
+      {% block beforeContent %}{% endblock %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <footer role="contentinfo">
+    <div class="nhsuk-footer" id="nhsuk-footer">
+      <div class="nhsuk-width-container">
+        <h2 class="nhsuk-u-visually-hidden">Support links</h2>
+        <ul class="nhsuk-footer__list">
+          <li class="nhsuk-footer__list-item">
+            <a class="nhsuk-footer__list-item-link" href="/">Home</a>
+          </li>
+          <li class="nhsuk-footer__list-item">
+            <a class="nhsuk-footer__list-item-link" href="/scenarios">Demo Scenarios</a>
+          </li>
+        </ul>
+        <p class="nhsuk-footer__copyright">&copy; NHS Operational Incident Command &mdash; AI Advisory System (Non-Clinical)</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="https://unpkg.com/nhsuk-frontend@10.4.1/dist/nhsuk/nhsuk-frontend.min.js"></script>
+  <script type="module">
+    import { initAll } from 'https://unpkg.com/nhsuk-frontend@10.4.1/dist/nhsuk/nhsuk-frontend.min.js';
+    initAll();
+  </script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Environment & secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Foundry
+.foundry/
+
+# Logs & build artifacts
+*.log
+build_log.txt
+build_output.txt
+
+# Test / debug scripts
+test_*.py
+debug_*.py
+
+# Editor
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Backups
+*.bak

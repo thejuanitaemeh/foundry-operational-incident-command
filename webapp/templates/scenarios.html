@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block pageTitle %}Demo Scenarios — NHS Operational Incident Command{% endblock %}
+
+{% block beforeContent %}
+<nav class="nhsuk-breadcrumb" aria-label="Breadcrumb">
+  <div class="nhsuk-width-container">
+    <ol class="nhsuk-breadcrumb__list">
+      <li class="nhsuk-breadcrumb__item"><a class="nhsuk-breadcrumb__link" href="/">Home</a></li>
+      <li class="nhsuk-breadcrumb__item">Demo Scenarios</li>
+    </ol>
+    <p class="nhsuk-breadcrumb__back"><a class="nhsuk-breadcrumb__backlink" href="/">Back to Home</a></p>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<h1>Demo Scenarios</h1>
+<p class="nhsuk-body-l">
+  Select a pre-built NHS operational scenario and choose your role to see
+  the AI Incident Command Agent in action.
+  These are realistic but fictional — no real patient data is used.
+</p>
+
+<div class="nhsuk-grid-row">
+  {% for key, scenario in scenarios.items() %}
+  <div class="nhsuk-grid-column-one-half nhsuk-u-margin-bottom-4">
+    <div class="nhsuk-card scenario-card">
+      <div class="nhsuk-card__content">
+        <div class="scenario-card__header">
+          <span class="nhsuk-tag scenario-tag scenario-tag--category">{{ scenario.category }}</span>
+          <span class="nhsuk-tag opel-tag opel-tag--{{ scenario.opel }}">OPEL {{ scenario.opel }}</span>
+        </div>
+        <h3 class="nhsuk-card__heading nhsuk-u-margin-top-2">{{ scenario.title }}</h3>
+        <p class="nhsuk-card__description scenario-card__subtitle">{{ scenario.subtitle }}</p>
+        <details class="nhsuk-details nhsuk-u-margin-bottom-3">
+          <summary class="nhsuk-details__summary">
+            <span class="nhsuk-details__summary-text">View scenario text</span>
+          </summary>
+          <div class="nhsuk-details__text">
+            <pre class="scenario-preview">{{ scenario.text }}</pre>
+          </div>
+        </details>
+        <form action="/analyse" method="POST">
+          <input type="hidden" name="scenario_key" value="{{ key }}">
+          <div class="nhsuk-form-group nhsuk-u-margin-bottom-3">
+            <label class="nhsuk-label nhsuk-label--s" for="persona-{{ key }}">Analyse as:</label>
+            <select class="nhsuk-select" id="persona-{{ key }}" name="persona_id">
+              {% for pid, p in personas.items() %}
+              <option value="{{ pid }}">{{ p.title }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <button class="nhsuk-button nhsuk-button--secondary" type="submit">
+            Analyse this scenario
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
